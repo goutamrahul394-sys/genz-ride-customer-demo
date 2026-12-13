@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#005B46">
+<title>GENZ RIDE — Ride Smart. Travel Easy.</title>
+<style>
+:root{--green:#005B46;--yellow:#FFD400;--bg:#F4F8F5;--dark:#17231F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px;border-radius:0 0 24px 24px}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px}
+header p{margin:7px 0 0;color:#e7fff4}
+main{max-width:520px;margin:auto;padding:16px}
+.demo{background:#fff4c2;color:#5c4800;padding:11px;border-radius:12px;font-size:12px;font-weight:bold;text-align:center;margin-bottom:15px}
+.card{background:white;padding:17px;border-radius:18px;margin-bottom:15px;box-shadow:0 3px 15px #0000000b}
+h2{font-size:19px;margin:0 0 14px}
+label{font-size:13px;font-weight:bold;display:block;margin:12px 0 6px}
+input,select{width:100%;padding:14px;border:1px solid #dce5df;border-radius:11px;font-size:15px;background:white}
+button{border:0;border-radius:12px;padding:14px;font-weight:bold;font-size:15px;cursor:pointer}
+.primary{background:var(--green);color:white;width:100%;margin-top:14px}
+.vehicle{display:flex;align-items:center;justify-content:space-between;border:1px solid #e0e8e2;border-radius:12px;padding:13px;margin:9px 0;cursor:pointer}
+.vehicle.selected{border:2px solid var(--green);background:#eff8f2}
+.vehicle small{display:block;color:#68766e;margin-top:4px}
+.price{font-weight:bold}
+.yellow{background:var(--yellow);color:#17231F}
+#result{display:none}
+#history{font-size:14px;color:#59665e}
+footer{text-align:center;padding:20px;color:#68766e;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">🟢 GENZ RIDE</div>
+ <p>Ride Smart. Travel Easy.</p>
+ <p><b>One Platform. Every Destination.</b></p>
+</header>
+<main>
+ <div class="demo">DEMO ONLY — No real ride, driver, GPS or payment is being processed.</div>
+
+ <section class="card">
+  <h2>Where would you like to go?</h2>
+  <label>Pickup location</label>
+  <input id="pickup" placeholder="e.g. Bhubaneswar Railway Station">
+  <label>Destination</label>
+  <input id="destination" placeholder="e.g. Patia, Bhubaneswar">
+  <label>Choose language</label>
+  <select id="language">
+   <option value="en">English</option>
+   <option value="or">ଓଡ଼ିଆ (Odia)</option>
+  </select>
+ </section>
+
+ <section class="card">
+  <h2>Select your ride</h2>
+  <div class="vehicle selected" data-type="Auto" data-price="80">
+   <div>🛺 <b>Auto</b><small>Passenger ride · Demo estimate</small></div>
+   <span class="price">₹80</span>
+  </div>
+  <div class="vehicle" data-type="Car" data-price="150">
+   <div>🚗 <b>Car</b><small>Passenger ride · Demo estimate</small></div>
+   <span class="price">₹150</span>
+  </div>
+  <div class="vehicle" data-type="Bolero" data-price="250">
+   <div>🚙 <b>Bolero</b><small>Passenger ride · Demo estimate</small></div>
+   <span class="price">₹250</span>
+  </div>
+  <div class="vehicle" style="opacity:.5;cursor:not-allowed">
+   <div>🏍️ <b>Bike Taxi</b><small>Unavailable in this demo</small></div>
+   <span>Disabled</span>
+  </div>
+  <button class="primary" id="book">Book Demo Ride</button>
+ </section>
+
+ <section class="card" id="result">
+  <h2 id="status">Booking confirmed!</h2>
+  <p id="details"></p>
+  <p><b>Demo OTP: 1234</b></p>
+  <label>Enter demo OTP to complete</label>
+  <input id="otp" inputmode="numeric" maxlength="4" placeholder="1234">
+  <button class="primary yellow" id="complete">Complete Demo Ride</button>
+ </section>
+
+ <section class="card">
+  <h2>My Demo Ride History</h2>
+  <div id="history">No demo rides yet.</div>
+  <button class="primary" id="reset">Reset Demo Data</button>
+ </section>
+</main>
+<footer>GENZ RIDE · Customer Demo · Not for real bookings or payments</footer>
+<script>
+let selected={type:"Auto",price:80};
+const $=id=>document.getElementById(id);
+document.querySelectorAll(".vehicle[data-type]").forEach(el=>{
+ el.onclick=()=>{
+  document.querySelectorAll(".vehicle[data-type]").forEach(x=>x.classList.remove("selected"));
+  el.classList.add("selected");
+  selected={type:el.dataset.type,price:Number(el.dataset.price)};
+ };
+});
+function history(){
+ let rides=JSON.parse(localStorage.getItem("genzDemoRides")||"[]");
+ $("history").innerHTML=rides.length?rides.map(r=>`<p>✅ ${r.id} · ${r.type} · ${r.from} → ${r.to} · ₹${r.price} · ${r.status}</p>`).join(""):"No demo rides yet.";
+}
+let current=null;
+$("book").onclick=()=>{
+ let from=$("pickup").value.trim(),to=$("destination").value.trim();
+ if(!from||!to){alert("Please enter pickup and destination.");return;}
+ current={id:"GZ"+Date.now().toString().slice(-7),from,to,type:selected.type,price:selected.price,status:"Booked (Demo)"};
+ $("details").textContent=`Demo Booking ID: ${current.id} | ${from} → ${to} | ${selected.type} | Sample estimate ₹${selected.price}`;
+ $("result").style.display="block";
+ $("status").textContent="Demo booking confirmed!";
+ $("result").scrollIntoView({behavior:"smooth"});
+};
+$("complete").onclick=()=>{
+ if(!current){alert("Book a demo ride first.");return;}
+ if($("otp").value!=="1234"){alert("Use demo OTP 1234.");return;}
+ current.status="Completed (Demo)";
+ let rides=JSON.parse(localStorage.getItem("genzDemoRides")||"[]");
+ rides.unshift(current);
+ localStorage.setItem("genzDemoRides",JSON.stringify(rides));
+ $("status").textContent="Demo ride completed!";
+ $("details").textContent="This was a simulated trip. No driver or vehicle was involved.";
+ $("complete").disabled=true;
+ history();
+};
+$("reset").onclick=()=>{
+ if(confirm("Clear all local demo ride history?")){
+  localStorage.removeItem("genzDemoRides");history();
+ }
+};
+$("language").onchange=e=>{
+ if(e.target.value==="or")alert("ଏହା GENZ RIDE ର ପ୍ରାରମ୍ଭିକ demo। ଓଡ଼ିଆ ଅନୁବାଦ ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପରେ ଯୋଡ଼ାଯିବ।");
+};
+history();
+</script>
+</body>
+</html>
