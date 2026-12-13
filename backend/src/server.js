@@ -5,6 +5,7 @@ import rateLimit from "express-rate-limit";
 import pg from "pg";
 import { initializeApp, cert, getApps } from "firebase-admin/app";
 import bookingsRouter from "./routes/bookings.js";
+import faresRouter from "./routes/fares.js";
 
 const { Pool } = pg;
 const app = express();
@@ -31,7 +32,7 @@ if (process.env.DATABASE_URL) {
   db = new Pool({
     connectionString: process.env.DATABASE_URL,
     max: Number(process.env.PG_POOL_MAX || 5),
-    ssl: process.env.DATABASE_URL.includes("localhost") ? false : { rejectUnauthorized: false },
+    ssl: process.env.DATABASE_URL.includes("localhost") ? false : { rejectUnauthorized: true },
     connectionTimeoutMillis: 5000,
     idleTimeoutMillis: 10000
   });
@@ -72,6 +73,8 @@ app.get("/api/config", (_req, res) => {
     maps: { provider: "OpenStreetMap", attributionRequired: true }
   });
 });
+
+app.use("/api/fares", faresRouter);
 
 app.use("/api/bookings", (req, res, next) => {
   if (!db || !getApps().length) return res.status(503).json({ error: "BACKEND_SETUP_INCOMPLETE" });
