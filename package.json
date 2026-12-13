@@ -1,0 +1,23 @@
+{
+  "name": "genz-ride-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GENZ RIDE customer platform API",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev": "node --watch backend/src/server.js",
+    "test": "node --test",
+    "check": "node --check backend/src/server.js && node --check backend/src/routes/bookings.js && node --check backend/src/lib/fare.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "firebase-admin": "^13.5.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3",
+    "zod": "^4.1.12"
+  }
+}
