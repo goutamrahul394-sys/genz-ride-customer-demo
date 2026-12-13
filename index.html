@@ -4,136 +4,259 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#005B46">
-<title>GENZ RIDE — Ride Smart. Travel Easy.</title>
+<title>GENZ RIDE | Ride Smart. Travel Easy.</title>
 <style>
-:root{--green:#005B46;--yellow:#FFD400;--bg:#F4F8F5;--dark:#17231F}
+:root{--g:#005B46;--y:#FFD400;--bg:#F4F8F5;--ink:#17231F;--muted:#718078;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,sans-serif}
-header{background:var(--green);color:white;padding:22px 18px;border-radius:0 0 24px 24px}
-.brand{font-size:25px;font-weight:900;letter-spacing:1px}
-header p{margin:7px 0 0;color:#e7fff4}
-main{max-width:520px;margin:auto;padding:16px}
-.demo{background:#fff4c2;color:#5c4800;padding:11px;border-radius:12px;font-size:12px;font-weight:bold;text-align:center;margin-bottom:15px}
-.card{background:white;padding:17px;border-radius:18px;margin-bottom:15px;box-shadow:0 3px 15px #0000000b}
-h2{font-size:19px;margin:0 0 14px}
-label{font-size:13px;font-weight:bold;display:block;margin:12px 0 6px}
-input,select{width:100%;padding:14px;border:1px solid #dce5df;border-radius:11px;font-size:15px;background:white}
-button{border:0;border-radius:12px;padding:14px;font-weight:bold;font-size:15px;cursor:pointer}
-.primary{background:var(--green);color:white;width:100%;margin-top:14px}
-.vehicle{display:flex;align-items:center;justify-content:space-between;border:1px solid #e0e8e2;border-radius:12px;padding:13px;margin:9px 0;cursor:pointer}
-.vehicle.selected{border:2px solid var(--green);background:#eff8f2}
-.vehicle small{display:block;color:#68766e;margin-top:4px}
-.price{font-weight:bold}
-.yellow{background:var(--yellow);color:#17231F}
-#result{display:none}
-#history{font-size:14px;color:#59665e}
-footer{text-align:center;padding:20px;color:#68766e;font-size:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Oriya",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:var(--g);color:white;padding:20px 18px 25px;border-radius:0 0 27px 27px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:.5px}
+.mark{width:42px;height:42px;border-radius:14px;background:var(--y);color:var(--g);display:grid;place-items:center;font-weight:1000;font-size:22px}
+.tag{font-size:12px;color:#d8eee6;margin:5px 0 0}
+select{border:0;border-radius:10px;padding:9px;background:white;color:var(--g);font-weight:bold;max-width:115px}
+.hero{margin-top:23px}
+.hero h1{font-size:27px;line-height:1.2;margin:0 0 8px}
+.hero p{font-size:13px;color:#d8eee6;margin:0}
+main{max-width:540px;margin:auto;padding:15px 14px 95px}
+.notice{background:#fff2bd;border:1px solid #f3df82;color:#604d00;padding:11px;border-radius:12px;font-size:11px;font-weight:bold;text-align:center;margin-bottom:14px}
+.card{background:white;border-radius:19px;padding:17px;margin-bottom:14px;box-shadow:0 4px 18px #123b2810}
+h2{font-size:18px;margin:0 0 14px}
+.sub{font-size:12px;color:var(--muted);margin:-8px 0 13px}
+label{display:block;font-size:12px;font-weight:bold;margin:13px 0 6px}
+input{width:100%;padding:14px;border:1px solid #dce6df;border-radius:11px;background:#fff;outline-color:var(--g);font-size:14px}
+.primary{width:100%;border:0;background:var(--g);color:white;padding:15px;border-radius:12px;font-weight:bold;margin-top:13px}
+.primary.yellow{background:var(--y);color:var(--ink)}
+.vehicles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.vehicle{border:1px solid #e0e9e2;border-radius:13px;padding:13px;text-align:left;background:white;color:var(--ink)}
+.vehicle.selected{border:2px solid var(--g);background:#eff8f2}
+.vehicle .emoji{font-size:25px}
+.vehicle b{display:block;margin:6px 0 3px}
+.vehicle small{font-size:11px;color:var(--muted)}
+.vehicle .fare{font-weight:bold;color:var(--g);margin-top:7px}
+.disabled{opacity:.48;cursor:not-allowed}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#edf5ef;border:0;border-radius:20px;padding:9px 12px;font-size:12px;color:var(--g);font-weight:bold}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+#result,#profile{display:none}
+.booking{background:#eff8f2;padding:13px;border-radius:12px;font-size:13px;line-height:1.7}
+#history{font-size:13px;line-height:1.7;color:#52645a}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e4ebe5;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:none;color:#718078;font-size:11px;font-weight:bold;padding:5px}
+.nav button.active{color:var(--g)}
+.nav span{display:block;font-size:20px;margin-bottom:3px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">🟢 GENZ RIDE</div>
- <p>Ride Smart. Travel Easy.</p>
- <p><b>One Platform. Every Destination.</b></p>
-</header>
-<main>
- <div class="demo">DEMO ONLY — No real ride, driver, GPS or payment is being processed.</div>
-
- <section class="card">
-  <h2>Where would you like to go?</h2>
-  <label>Pickup location</label>
-  <input id="pickup" placeholder="e.g. Bhubaneswar Railway Station">
-  <label>Destination</label>
-  <input id="destination" placeholder="e.g. Patia, Bhubaneswar">
-  <label>Choose language</label>
-  <select id="language">
+ <div class="top">
+  <div>
+   <div class="brand"><div class="mark">GZ</div> GENZ RIDE</div>
+   <div class="tag">Ride Smart. Travel Easy.</div>
+  </div>
+  <select id="language" aria-label="Language">
    <option value="en">English</option>
-   <option value="or">ଓଡ଼ିଆ (Odia)</option>
+   <option value="or">ଓଡ଼ିଆ</option>
   </select>
+ </div>
+ <div class="hero">
+  <h1 data-i="hero">One Platform.<br>Every Destination.</h1>
+  <p data-i="heroSub">Your journey starts here.</p>
+ </div>
+</header>
+
+<main>
+ <div class="notice" data-i="warning">DEMO ONLY — No real ride, driver, GPS or payment is being processed.</div>
+
+ <section id="home">
+  <div class="card">
+   <h2 data-i="where">Where would you like to go?</h2>
+   <p class="sub" data-i="routeSub">Enter your pickup and destination</p>
+   <label data-i="pickup">Pickup location</label>
+   <input id="pickup" placeholder="Enter pickup location">
+   <div class="quick" style="margin-top:8px">
+    <button class="pill" onclick="setPlace('pickup','Bhubaneswar Railway Station')">Railway Station</button>
+    <button class="pill" onclick="setPlace('pickup','Master Canteen')">Master Canteen</button>
+   </div>
+   <label data-i="destination">Destination</label>
+   <input id="destination" placeholder="Enter destination">
+   <div class="quick" style="margin-top:8px">
+    <button class="pill" onclick="setPlace('destination','Patia, Bhubaneswar')">Patia</button>
+    <button class="pill" onclick="setPlace('destination','KIIT Square')">KIIT Square</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <h2 data-i="choose">Choose your ride</h2>
+   <p class="sub" data-i="estimate">Illustrative demo estimates only</p>
+   <div class="vehicles">
+    <button class="vehicle selected" data-type="Auto" data-price="80">
+     <span class="emoji">🛺</span><b data-i="auto">Auto</b><small data-i="passenger">Passenger ride</small><div class="fare">₹80*</div>
+    </button>
+    <button class="vehicle" data-type="Car" data-price="150">
+     <span class="emoji">🚗</span><b data-i="car">Car</b><small data-i="passenger">Passenger ride</small><div class="fare">₹150*</div>
+    </button>
+    <button class="vehicle" data-type="Bolero" data-price="250">
+     <span class="emoji">🚙</span><b>Bolero</b><small data-i="passenger">Passenger ride</small><div class="fare">₹250*</div>
+    </button>
+    <button class="vehicle disabled" disabled>
+     <span class="emoji">🏍️</span><b data-i="bike">Bike Taxi</b><small data-i="bikeOff">Unavailable in this demo</small><div class="fare">—</div>
+    </button>
+   </div>
+   <p class="sub" style="margin:12px 0 0" data-i="fareNote">*Sample figures, not actual fares or quotes.</p>
+   <button class="primary yellow" id="book" data-i="book">Book Demo Ride</button>
+  </div>
+
+  <div class="card" id="result">
+   <h2 id="status" data-i="confirmed">Demo booking confirmed!</h2>
+   <div class="booking" id="details"></div>
+   <label data-i="otpLabel">Enter demo OTP: 1234</label>
+   <input id="otp" inputmode="numeric" maxlength="4" placeholder="1234">
+   <button class="primary" id="complete" data-i="complete">Complete Demo Ride</button>
+  </div>
+
+  <div class="card">
+   <h2 data-i="service">Service availability</h2>
+   <p class="sub" data-i="serviceText">Availability depends on active drivers and enabled service zones.</p>
+   <button class="primary" style="background:#eaf4ed;color:#005B46" id="waitlist" data-i="notify">Notify me when service is available</button>
+   <p id="waitmsg" class="sub" style="margin:10px 0 0"></p>
+  </div>
  </section>
 
- <section class="card">
-  <h2>Select your ride</h2>
-  <div class="vehicle selected" data-type="Auto" data-price="80">
-   <div>🛺 <b>Auto</b><small>Passenger ride · Demo estimate</small></div>
-   <span class="price">₹80</span>
+ <section id="bookings" class="hidden">
+  <div class="card">
+   <h2 data-i="myBookings">My Demo Bookings</h2>
+   <div id="history">No demo rides yet.</div>
   </div>
-  <div class="vehicle" data-type="Car" data-price="150">
-   <div>🚗 <b>Car</b><small>Passenger ride · Demo estimate</small></div>
-   <span class="price">₹150</span>
-  </div>
-  <div class="vehicle" data-type="Bolero" data-price="250">
-   <div>🚙 <b>Bolero</b><small>Passenger ride · Demo estimate</small></div>
-   <span class="price">₹250</span>
-  </div>
-  <div class="vehicle" style="opacity:.5;cursor:not-allowed">
-   <div>🏍️ <b>Bike Taxi</b><small>Unavailable in this demo</small></div>
-   <span>Disabled</span>
-  </div>
-  <button class="primary" id="book">Book Demo Ride</button>
  </section>
 
- <section class="card" id="result">
-  <h2 id="status">Booking confirmed!</h2>
-  <p id="details"></p>
-  <p><b>Demo OTP: 1234</b></p>
-  <label>Enter demo OTP to complete</label>
-  <input id="otp" inputmode="numeric" maxlength="4" placeholder="1234">
-  <button class="primary yellow" id="complete">Complete Demo Ride</button>
+ <section id="profile" class="card">
+  <h2 data-i="profileTitle">Profile & Demo Settings</h2>
+  <p data-i="profileText">This demo stores ride history only on this device.</p>
+  <button class="primary" id="reset" data-i="reset">Clear Demo Ride History</button>
+  <p class="sub" style="margin:12px 0 0" data-i="privacy">Do not enter real payment details or sensitive personal information.</p>
  </section>
-
- <section class="card">
-  <h2>My Demo Ride History</h2>
-  <div id="history">No demo rides yet.</div>
-  <button class="primary" id="reset">Reset Demo Data</button>
- </section>
+ <footer>GENZ RIDE · One Platform. Every Destination.</footer>
 </main>
-<footer>GENZ RIDE · Customer Demo · Not for real bookings or payments</footer>
+
+<nav class="nav">
+ <button class="active" data-tab="home"><span>⌂</span><span data-i="navHome">Home</span></button>
+ <button data-tab="bookings"><span>▤</span><span data-i="navBookings">Bookings</span></button>
+ <button data-tab="profile"><span>●</span><span data-i="navProfile">Profile</span></button>
+</nav>
+
 <script>
-let selected={type:"Auto",price:80};
+const translations={
+en:{
+hero:"One Platform.<br>Every Destination.",heroSub:"Your journey starts here.",
+warning:"DEMO ONLY — No real ride, driver, GPS or payment is being processed.",
+where:"Where would you like to go?",routeSub:"Enter your pickup and destination",
+pickup:"Pickup location",destination:"Destination",choose:"Choose your ride",
+estimate:"Illustrative demo estimates only",auto:"Auto",car:"Car",passenger:"Passenger ride",
+bike:"Bike Taxi",bikeOff:"Unavailable in this demo",fareNote:"*Sample figures, not actual fares or quotes.",
+book:"Book Demo Ride",confirmed:"Demo booking confirmed!",otpLabel:"Enter demo OTP: 1234",
+complete:"Complete Demo Ride",service:"Service availability",
+serviceText:"Availability depends on active drivers and enabled service zones.",
+notify:"Notify me when service is available",myBookings:"My Demo Bookings",
+profileTitle:"Profile & Demo Settings",profileText:"This demo stores ride history only on this device.",
+reset:"Clear Demo Ride History",privacy:"Do not enter real payment details or sensitive personal information.",
+navHome:"Home",navBookings:"Bookings",navProfile:"Profile",
+needLocations:"Please enter pickup and destination.",wait:"You have been added to the demo interest list on this device.",
+noHistory:"No demo rides yet.",booking:"Booking ID",from:"From",to:"To",vehicle:"Vehicle",
+fare:"Sample estimate",otpError:"Use demo OTP 1234.",completeMsg:"Demo ride completed. No real trip occurred.",
+resetConfirm:"Clear all local demo ride history?",cleared:"Demo history cleared."
+},
+or:{
+hero:"ଗୋଟିଏ ପ୍ଲାଟଫର୍ମ।<br>ପ୍ରତ୍ୟେକ ଗନ୍ତବ୍ୟ।",heroSub:"ଆପଣଙ୍କ ଯାତ୍ରା ଏଠାରୁ ଆରମ୍ଭ।",
+warning:"କେବଳ DEMO — ପ୍ରକୃତ ରାଇଡ୍, ଡ୍ରାଇଭର, GPS କିମ୍ବା ପେମେଣ୍ଟ ଚାଲୁ ନାହିଁ।",
+where:"ଆପଣ କେଉଁଠାକୁ ଯିବାକୁ ଚାହାଁନ୍ତି?",routeSub:"ପିକଅପ୍ ଓ ଗନ୍ତବ୍ୟ ସ୍ଥାନ ଲେଖନ୍ତୁ",
+pickup:"ପିକଅପ୍ ସ୍ଥାନ",destination:"ଗନ୍ତବ୍ୟ ସ୍ଥାନ",choose:"ଆପଣଙ୍କ ରାଇଡ୍ ବାଛନ୍ତୁ",
+estimate:"କେବଳ ଉଦାହରଣ ଡେମୋ ଭଡ଼ା",auto:"ଅଟୋ",car:"କାର",passenger:"ଯାତ୍ରୀ ପରିବହନ",
+bike:"ବାଇକ୍ ଟ୍ୟାକ୍ସି",bikeOff:"ଏହି ଡେମୋରେ ଉପଲବ୍ଧ ନାହିଁ",
+fareNote:"*ଏଗୁଡ଼ିକ କେବଳ ନମୁନା ଦାମ, ପ୍ରକୃତ ଭଡ଼ା ନୁହେଁ।",
+book:"ଡେମୋ ରାଇଡ୍ ବୁକ୍ କରନ୍ତୁ",confirmed:"ଡେମୋ ବୁକିଂ ନିଶ୍ଚିତ ହେଲା!",
+otpLabel:"ଡେମୋ OTP ଦିଅନ୍ତୁ: 1234",complete:"ଡେମୋ ରାଇଡ୍ ସମାପ୍ତ କରନ୍ତୁ",
+service:"ସେବା ଉପଲବ୍ଧତା",serviceText:"ସକ୍ରିୟ ଡ୍ରାଇଭର ଓ ସେବା ଅଞ୍ଚଳ ଉପରେ ଉପଲବ୍ଧତା ନିର୍ଭର କରେ।",
+notify:"ସେବା ଆରମ୍ଭ ହେଲେ ମୋତେ ଜଣାନ୍ତୁ",myBookings:"ମୋ ଡେମୋ ବୁକିଂ",
+profileTitle:"ପ୍ରୋଫାଇଲ୍ ଓ ଡେମୋ ସେଟିଂ",profileText:"ଏହି ଡେମୋରେ ରାଇଡ୍ ଇତିହାସ କେବଳ ଏହି ଫୋନ୍‌ରେ ରହିବ।",
+reset:"ଡେମୋ ଇତିହାସ ସଫା କରନ୍ତୁ",privacy:"ପ୍ରକୃତ ପେମେଣ୍ଟ ବିବରଣୀ କିମ୍ବା ଗୋପନୀୟ ତଥ୍ୟ ଦିଅନ୍ତୁ ନାହିଁ।",
+navHome:"ହୋମ୍",navBookings:"ବୁକିଂ",navProfile:"ପ୍ରୋଫାଇଲ୍",
+needLocations:"ଦୟାକରି ପିକଅପ୍ ଓ ଗନ୍ତବ୍ୟ ସ୍ଥାନ ଲେଖନ୍ତୁ।",
+wait:"ଏହି ଡିଭାଇସ୍‌ର ଡେମୋ ଆଗ୍ରହ ତାଲିକାରେ ଆପଣଙ୍କୁ ଯୋଡ଼ାଯାଇଛି।",
+noHistory:"ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଡେମୋ ରାଇଡ୍ ନାହିଁ।",
+booking:"ବୁକିଂ ID",from:"ଠାରୁ",to:"ପର୍ଯ୍ୟନ୍ତ",vehicle:"ଗାଡ଼ି",
+fare:"ନମୁନା ଭଡ଼ା",otpError:"ଡେମୋ OTP 1234 ବ୍ୟବହାର କରନ୍ତୁ।",
+completeMsg:"ଡେମୋ ରାଇଡ୍ ସମାପ୍ତ। କୌଣସି ପ୍ରକୃତ ଯାତ୍ରା ହୋଇନାହିଁ।",
+resetConfirm:"ସମସ୍ତ ଡେମୋ ରାଇଡ୍ ଇତିହାସ ସଫା କରିବେ?",
+cleared:"ଡେମୋ ଇତିହାସ ସଫା ହେଲା।"
+}};
+let lang="en",selected={type:"Auto",price:80},current=null;
 const $=id=>document.getElementById(id);
-document.querySelectorAll(".vehicle[data-type]").forEach(el=>{
- el.onclick=()=>{
-  document.querySelectorAll(".vehicle[data-type]").forEach(x=>x.classList.remove("selected"));
-  el.classList.add("selected");
-  selected={type:el.dataset.type,price:Number(el.dataset.price)};
- };
-});
-function history(){
- let rides=JSON.parse(localStorage.getItem("genzDemoRides")||"[]");
- $("history").innerHTML=rides.length?rides.map(r=>`<p>✅ ${r.id} · ${r.type} · ${r.from} → ${r.to} · ₹${r.price} · ${r.status}</p>`).join(""):"No demo rides yet.";
+function t(key){return translations[lang][key]||translations.en[key]||key}
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  const key=el.dataset.i;if(translations[lang][key])el.innerHTML=translations[lang][key];
+ });
+ $("pickup").placeholder=lang==="or"?"ପିକଅପ୍ ସ୍ଥାନ ଲେଖନ୍ତୁ":"Enter pickup location";
+ $("destination").placeholder=lang==="or"?"ଗନ୍ତବ୍ୟ ସ୍ଥାନ ଲେଖନ୍ତୁ":"Enter destination";
+ renderHistory();
 }
-let current=null;
+$("language").onchange=e=>{lang=e.target.value;applyLanguage()};
+function setPlace(id,value){$(id).value=value}
+document.querySelectorAll(".vehicle[data-type]").forEach(el=>el.onclick=()=>{
+ document.querySelectorAll(".vehicle[data-type]").forEach(x=>x.classList.remove("selected"));
+ el.classList.add("selected");selected={type:el.dataset.type,price:Number(el.dataset.price)};
+});
+function rides(){return JSON.parse(localStorage.getItem("genzDemoRides")||"[]")}
+function renderHistory(){
+ const list=rides();
+ $("history").innerHTML=list.length?list.map(r=>
+ `<div class="booking" style="margin-bottom:9px"><b>${r.id}</b><br>${r.from} → ${r.to}<br>${r.type} · ₹${r.price} · ${r.status}</div>`
+ ).join(""):t("noHistory");
+}
 $("book").onclick=()=>{
- let from=$("pickup").value.trim(),to=$("destination").value.trim();
- if(!from||!to){alert("Please enter pickup and destination.");return;}
+ const from=$("pickup").value.trim(),to=$("destination").value.trim();
+ if(!from||!to){alert(t("needLocations"));return}
  current={id:"GZ"+Date.now().toString().slice(-7),from,to,type:selected.type,price:selected.price,status:"Booked (Demo)"};
- $("details").textContent=`Demo Booking ID: ${current.id} | ${from} → ${to} | ${selected.type} | Sample estimate ₹${selected.price}`;
- $("result").style.display="block";
- $("status").textContent="Demo booking confirmed!";
+ $("details").innerHTML=`<b>${t("booking")}:</b> ${current.id}<br><b>${t("from")}:</b> ${from}<br><b>${t("to")}:</b> ${to}<br><b>${t("vehicle")}:</b> ${selected.type}<br><b>${t("fare")}:</b> ₹${selected.price}`;
+ $("result").style.display="block";$("otp").value="";
+ $("complete").disabled=false;$("complete").classList.remove("disabled");
  $("result").scrollIntoView({behavior:"smooth"});
 };
 $("complete").onclick=()=>{
- if(!current){alert("Book a demo ride first.");return;}
- if($("otp").value!=="1234"){alert("Use demo OTP 1234.");return;}
+ if(!current)return;
+ if($("otp").value!=="1234"){alert(t("otpError"));return}
  current.status="Completed (Demo)";
- let rides=JSON.parse(localStorage.getItem("genzDemoRides")||"[]");
- rides.unshift(current);
- localStorage.setItem("genzDemoRides",JSON.stringify(rides));
- $("status").textContent="Demo ride completed!";
- $("details").textContent="This was a simulated trip. No driver or vehicle was involved.";
- $("complete").disabled=true;
- history();
+ const list=rides();list.unshift(current);
+ localStorage.setItem("genzDemoRides",JSON.stringify(list));
+ $("status").textContent=t("completeMsg");
+ $("details").textContent=t("completeMsg");
+ $("complete").disabled=true;renderHistory();
+};
+$("waitlist").onclick=()=>{
+ localStorage.setItem("genzDemoInterest","yes");
+ $("waitmsg").textContent=t("wait");
 };
 $("reset").onclick=()=>{
- if(confirm("Clear all local demo ride history?")){
-  localStorage.removeItem("genzDemoRides");history();
+ if(confirm(t("resetConfirm"))){
+ localStorage.removeItem("genzDemoRides");renderHistory();alert(t("cleared"));
  }
 };
-$("language").onchange=e=>{
- if(e.target.value==="or")alert("ଏହା GENZ RIDE ର ପ୍ରାରମ୍ଭିକ demo। ଓଡ଼ିଆ ଅନୁବାଦ ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପରେ ଯୋଡ଼ାଯିବ।");
-};
-history();
+document.querySelectorAll(".nav button").forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ ["home","bookings","profile"].forEach(id=>$(id).classList.toggle("hidden",id!==btn.dataset.tab));
+ if(btn.dataset.tab==="profile")$("profile").style.display="block";
+ if(btn.dataset.tab!=="profile")$("profile").style.display="none";
+ renderHistory();
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+renderHistory();applyLanguage();
 </script>
 </body>
 </html>
