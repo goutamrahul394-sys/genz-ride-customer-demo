@@ -16,6 +16,7 @@ header{background:var(--g);color:white;padding:20px 18px 25px;border-radius:0 0 
 .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:.5px}
 .mark{width:42px;height:42px;border-radius:14px;background:var(--y);color:var(--g);display:grid;place-items:center;font-weight:1000;font-size:22px}
 .tag{font-size:12px;color:#d8eee6;margin:5px 0 0}
+.language-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.language-wrap small{font-size:11px;color:#e4f2eb}
 select{border:0;border-radius:10px;padding:9px;background:white;color:var(--g);font-weight:bold;max-width:115px}
 .hero{margin-top:23px}
 .hero h1{font-size:27px;line-height:1.2;margin:0 0 8px}
@@ -58,10 +59,11 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
    <div class="brand"><div class="mark">GZ</div> GENZ RIDE</div>
    <div class="tag">Ride Smart. Travel Easy.</div>
   </div>
-  <select id="language" aria-label="Language">
+  <div class="language-wrap"><small data-i="chooseLanguage">Choose language</small>
+  <select id="language" aria-label="Choose language">
    <option value="en">English</option>
    <option value="or">ଓଡ଼ିଆ</option>
-  </select>
+  </select></div>
  </div>
  <div class="hero">
   <h1 data-i="hero">One Platform.<br>Every Destination.</h1>
@@ -77,13 +79,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
    <h2 data-i="where">Where would you like to go?</h2>
    <p class="sub" data-i="routeSub">Enter your pickup and destination</p>
    <label data-i="pickup">Pickup location</label>
-   <input id="pickup" placeholder="Enter pickup location">
+   <input id="pickup" type="search" list="locationSuggestions" autocomplete="street-address" placeholder="Search pickup location" aria-autocomplete="list">
+   <datalist id="locationSuggestions">
+    <option value="Bhubaneswar Railway Station"></option><option value="Biju Patnaik International Airport, Bhubaneswar"></option><option value="Master Canteen, Bhubaneswar"></option><option value="Patia, Bhubaneswar"></option><option value="KIIT Square, Bhubaneswar"></option><option value="Jaydev Vihar, Bhubaneswar"></option><option value="Cuttack Railway Station, Cuttack"></option><option value="Puri Bus Stand, Puri"></option><option value="Puri Jagannath Temple, Puri"></option><option value="Sambalpur, Odisha"></option><option value="Rourkela, Odisha"></option><option value="Berhampur, Odisha"></option>
+   </datalist>
    <div class="quick" style="margin-top:8px">
     <button class="pill" onclick="setPlace('pickup','Bhubaneswar Railway Station')">Railway Station</button>
     <button class="pill" onclick="setPlace('pickup','Master Canteen')">Master Canteen</button>
    </div>
    <label data-i="destination">Destination</label>
-   <input id="destination" placeholder="Enter destination">
+   <input id="destination" type="search" list="locationSuggestions" autocomplete="street-address" placeholder="Search destination" aria-autocomplete="list">
    <div class="quick" style="margin-top:8px">
     <button class="pill" onclick="setPlace('destination','Patia, Bhubaneswar')">Patia</button>
     <button class="pill" onclick="setPlace('destination','KIIT Square')">KIIT Square</button>
@@ -152,7 +157,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 <script>
 const translations={
 en:{
-hero:"One Platform.<br>Every Destination.",heroSub:"Your journey starts here.",
+chooseLanguage:"Choose language",hero:"One Platform.<br>Every Destination.",heroSub:"Your journey starts here.",
 warning:"DEMO ONLY — No real ride, driver, GPS or payment is being processed.",
 where:"Where would you like to go?",routeSub:"Enter your pickup and destination",
 pickup:"Pickup location",destination:"Destination",choose:"Choose your ride",
@@ -171,7 +176,7 @@ fare:"Sample estimate",otpError:"Use demo OTP 1234.",completeMsg:"Demo ride comp
 resetConfirm:"Clear all local demo ride history?",cleared:"Demo history cleared."
 },
 or:{
-hero:"ଗୋଟିଏ ପ୍ଲାଟଫର୍ମ।<br>ପ୍ରତ୍ୟେକ ଗନ୍ତବ୍ୟ।",heroSub:"ଆପଣଙ୍କ ଯାତ୍ରା ଏଠାରୁ ଆରମ୍ଭ।",
+chooseLanguage:"ଭାଷା ବାଛନ୍ତୁ",hero:"ଗୋଟିଏ ପ୍ଲାଟଫର୍ମ।<br>ପ୍ରତ୍ୟେକ ଗନ୍ତବ୍ୟ।",heroSub:"ଆପଣଙ୍କ ଯାତ୍ରା ଏଠାରୁ ଆରମ୍ଭ।",
 warning:"କେବଳ DEMO — ପ୍ରକୃତ ରାଇଡ୍, ଡ୍ରାଇଭର, GPS କିମ୍ବା ପେମେଣ୍ଟ ଚାଲୁ ନାହିଁ।",
 where:"ଆପଣ କେଉଁଠାକୁ ଯିବାକୁ ଚାହାଁନ୍ତି?",routeSub:"ପିକଅପ୍ ଓ ଗନ୍ତବ୍ୟ ସ୍ଥାନ ଲେଖନ୍ତୁ",
 pickup:"ପିକଅପ୍ ସ୍ଥାନ",destination:"ଗନ୍ତବ୍ୟ ସ୍ଥାନ",choose:"ଆପଣଙ୍କ ରାଇଡ୍ ବାଛନ୍ତୁ",
@@ -202,8 +207,9 @@ function applyLanguage(){
  document.querySelectorAll("[data-i]").forEach(el=>{
   const key=el.dataset.i;if(translations[lang][key])el.innerHTML=translations[lang][key];
  });
- $("pickup").placeholder=lang==="or"?"ପିକଅପ୍ ସ୍ଥାନ ଲେଖନ୍ତୁ":"Enter pickup location";
- $("destination").placeholder=lang==="or"?"ଗନ୍ତବ୍ୟ ସ୍ଥାନ ଲେଖନ୍ତୁ":"Enter destination";
+ $("pickup").placeholder=lang==="or"?"ପିକଅପ୍ ସ୍ଥାନ ଖୋଜନ୍ତୁ":"Search pickup location";
+ $("destination").placeholder=lang==="or"?"ଗନ୍ତବ୍ୟ ସ୍ଥାନ ଖୋଜନ୍ତୁ":"Search destination";
+ $("language").setAttribute("aria-label",lang==="or"?"ଭାଷା ବାଛନ୍ତୁ":"Choose language");
  renderHistory();
 }
 $("language").onchange=e=>{lang=e.target.value;applyLanguage()};
