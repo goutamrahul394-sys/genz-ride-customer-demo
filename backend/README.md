@@ -27,6 +27,7 @@ This is the first production-oriented backend foundation for the GENZ RIDE custo
 ## API
 - `GET /api/health` — readiness and dependency status; returns 503 until database and Firebase are configured.
 - `GET /api/config` — public app capabilities and feature flags.
+- `POST /api/fares/estimate` — public indicative estimate; not a road-route quote.
 - `POST /api/bookings` — authenticated booking request; requires Firebase Bearer token and a UUID `idempotencyKey`.
 - `GET /api/bookings/mine` — authenticated customer's latest 50 bookings.
 - `GET /api/bookings/:id` — authenticated customer's own booking only.
